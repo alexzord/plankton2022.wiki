@@ -1,8 +1,7 @@
-# Project plan
 This project is based on the paper "Metabolic Roles of Uncultivated Bacterioplankton Lineages in the Northern Gulf of Mexico 'Dead Zone'" by <a href=https://doi.org/10.1128/mBio.01017-17>Thrash et al., 2017</a>. The work is based on a metagenomic and a metatranscriptomic analysis of samples from oxic and hypoxic zones, caused by annual algal blooms and water column stratification in the Northern Gulf of Mexico. The goal of the project is to identify differences in the composition of the prokaryotic flora and active metabolic pathways.
 
 ## Analysis pipeline
-![plankton_plan_v2](https://user-images.githubusercontent.com/98015009/160254953-96e2c741-427e-4bf2-8bbb-bcb4a85225ee.png)
+![plankton_plan_v4](https://user-images.githubusercontent.com/98015009/160255838-3645afdc-c8cf-477c-94ab-865dcc7cb731.png)
 
 ## Program running times
 |Program     |Cores |Time  |
@@ -21,6 +20,28 @@ This project is based on the paper "Metabolic Roles of Uncultivated Bacterioplan
 |HtSeq       |?     |?     |
 |DeSeq2      |?     |?     |
 
+## Data handling and organization
+The data in this project is stored in three main folders: 
+* Data --> raw data as soft links
+* Code --> code files for pipeline steps
+* Results --> Program output data in individual folders for each step
+
+Space required? No clue.
+
+## Checkpoints
+
+|Checkpoint         |Date     |Done|
+|-------------------|---------|----|
+|Project plan       |29/3-2022||
+|Data retrieval     |31/3-2022||
+|DNA assembly       |5/4-2022 ||
+|Binning            |8/4-2022 ||
+|Annotation         |15/4-2022||
+|Phylogeny          |19/4-2022||
+|RNA mapping        |22/4-2022||
+|Expression analysis|29/4-2022||
+|Extra stuff        |13/5-2022||
+|Final presentation |18/5-2022||
 
  
 
