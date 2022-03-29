@@ -1,7 +1,9 @@
-##FastQC analysis of unprocessed RNA reads
-All reads were 101bp exactly. There were no undetermined bases (N) in any read. The peak of average quality per read (highest number of reads) was at Q = 37.
+## FastQC analysis of unprocessed RNA reads
+All reads were 101bp exactly. There were no undetermined bases (N) in any read. The peak of average quality per read (highest number of reads) was at Q = 37 (see figure 1A).
 
-For forward reads (index 1), most reads had good quality (average Q > 30) across all bases for the first 70 nucleotides. For reverse reads (index 2), an equal level of quality was maintained for the first 50-60 bases.
+For forward reads (index 1), most reads had good quality (average Q > 30) across all bases for the first 70 nucleotides. For reverse reads (index 2), an equal level of quality was maintained for the first 50-60 bases (see figure 1B).
+![fastqc_rna_untrimmed_merged](https://user-images.githubusercontent.com/98015009/160681252-a0d324e2-8f9a-4f2b-87a6-432ac24dce01.png)
+Figure 1. Representative FastQC analysis graphs for untrimmed RNA. (A) Frequency of reads by average quality for whole read. (B) Position-specific quality distribution.
 
 For trimming of adapters, BBMerge (from BBMap) was used to find adapter sequences for each pair of fastq files.
 
