@@ -7,4 +7,6 @@ _Figure 1. Representative FastQC analysis graphs for untrimmed RNA. (A) Frequenc
 
 For trimming of adapters, BBMerge (from BBMap) was used to find adapter sequences for each pair of fastq files.
 
-For trimming of low-quality bases, a sliding window of 5 nucleotides was used, with a threshold set to Q = 30. Additionally, trailing bases of very low quality (Q < 15) were removed afterwards. Leading bases were not removed for increased efficiency since no reads showed low quality at the 5' end.
+For trimming of low-quality bases, a sliding window of 5 nucleotides was used, with a threshold set to Q = 30. Additionally, trailing bases of very low quality (Q < 20) were removed afterwards. Leading bases were not removed for increased efficiency since no reads showed low quality at the 5' end.
+
+Trimming removed ca 50% of the paired reads, with another 4-20% left as unpaired reads. In general, all reads maintain high quality (Q >= 30) and sufficient numbers of them remain for future analysis. Some reads were, however, shortened to as few as 20 nt.
