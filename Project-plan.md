@@ -18,7 +18,7 @@ This project is based on the paper "Metabolic Roles of Uncultivated Bacterioplan
 |Prokka      |2     |1 h   |
 |eggNOGmapper|?     |?     |
 |phylophlan  |2     |6 h   |
-|trimmomatic |?     |?     |
+|trimmomatic |2     |5 min |
 |HtSeq       |?     |?     |
 |DeSeq2      |?     |?     |
 
@@ -34,8 +34,8 @@ Space required? No clue.
 
 |Checkpoint         |Date     |Done|
 |-------------------|---------|----|
-|Project plan       |29/3-2022||
-|Data retrieval     |31/3-2022||
+|Project plan       |29/3-2022|29/3-2022|
+|Data retrieval     |31/3-2022|29/3-2022|
 |DNA assembly       |5/4-2022 ||
 |Binning            |8/4-2022 ||
 |Annotation         |15/4-2022||
