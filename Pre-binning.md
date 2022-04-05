@@ -1,4 +1,4 @@
-## FastQC analysis of unprocessed RNA reads
+## RNA read processing
 All reads were 101bp exactly. There were no undetermined bases (N) in any read. The peak of average quality per read (highest number of reads) was at Q = 37 (see figure 1A).
 
 For forward reads (index 1), most reads had good quality (average Q > 30) across all bases for the first 70 nucleotides. For reverse reads (index 2), an equal level of quality was maintained for the first 50-60 bases (see figure 1B).
@@ -13,3 +13,13 @@ Trimming removed ca 50% of the paired reads, with another 4-20% left as unpaired
 
 ![rna_trimmed_combined_qc_graphs](https://user-images.githubusercontent.com/98015009/161735935-a1d51554-2b3c-4838-aa61-b3a577dd5ca5.png)
 _Figure 2. QC analysis graphs for the same representative sample as in figure 1. (A) Frequency of reads by average read quality for whole read, span 30 <= Q <= 40. (B) Position specific quality distribution. (C) Distributions of trimmed read lengths._
+
+## DNA read QC and assembly
+
+Pre-processed DNA reads were tested with FastQC, results summarized in figure 3. In general, all reads maintain a high quality, rarely dropping below Q = 30. 
+![133_DNA_qc_mix](https://user-images.githubusercontent.com/98015009/161742936-44b37a25-aed1-41a4-b322-e380a51402f6.png)
+_Figure 3. QC analysis of DNA reads for the same sample as in figures 1 and 2. (A) Frequency of reads by average quality for whole read. (B) Position-specific quality distribution._
+
+Interestingly, there are two clear peaks in mean GC content in DNA reads at 36% and 59% GC (figure 4). No such peaks are seen in the trimmed RNA reads; instead, one main peak is seen at 44% GC and a small 'bump' is seen at 53% GC.
+![DNA-RNA_trimmed_gc_mix](https://user-images.githubusercontent.com/98015009/161743142-9beb4f05-ca27-4ca3-9b68-3830b7e199f9.png)
+_Figure 4. Comparison of GC content in paired RNA and DNA reads from the oxic and hypoxic samples._
