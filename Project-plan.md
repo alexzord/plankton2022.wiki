@@ -11,8 +11,8 @@ This project is based on the paper "Metabolic Roles of Uncultivated Bacterioplan
 |FastQC      |2     |15 min|
 |Megahit     |2     |6h    |
 |metaQUAST   |2     |45 min|
-|bwa         |2     |4-6 h |
-|SAMtools    |?     |?     |
+|bwa*        |2     |2 h |
+|SAMtools*   |?     |?     |
 |Metabat     |2     |30 min|
 |CheckM      |2     |2 h   |
 |Prokka      |2     |1 h   |
@@ -22,6 +22,7 @@ This project is based on the paper "Metabolic Roles of Uncultivated Bacterioplan
 |HtSeq       |?     |?     |
 |DeSeq2      |?     |?     |
 
+* - bwa and samtools piped together, ca 2h total running time
 ## Data handling and organization
 The data in this project is stored in three main folders: 
 * Data --> raw data (fastq files) as soft links
