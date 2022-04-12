@@ -92,10 +92,19 @@ Another issue in already trimmed data is read length. Some of the trimmed reads 
   SLIDINGWINDOW: Takes two arguments - the size of the window and the threshold, both integers. Will check the quality of the sequence in a sliding window starting from the beginning of the read, and, if the average quality of the bases falls below a certain threshold, it will trim away all bases after and including the window.
 
 ### Megahit
-- What information can you get from the plots and reports given by the assembler (if you get any)?
-- What intermediate steps generate informative output about the assembly?
-- How many contigs do you expect? How many do you obtain?
-- What is the difference between a ‘contig’ and a ‘unitig’?
+- What information can you get from the plots and reports given by the assembler (if you get any)?  
+
+  No graphs or reports given by Megahit, only a log.
+- What intermediate steps generate informative output about the assembly?  
+
+  None? An intermediate contig folder is created, which is poorly informative. A 'checkpoints.txt' file contains nothing but integers 0-20 and whether the checkpoint is done or not. The log records the construction of de Bruijn graphs with different K values (65, 75, 85, 95, and 105) and k-mer sizes (20, 20, 24, 24, 24) and their solving.
+- How many contigs do you expect? How many do you obtain?  
+  
+  It is hard to expect a number of contigs if you do not know how many species you have in your sample, nor the coverage (which, additionally, varies per species). Data on the obtained contigs is shown in table 3.  
+
+- What is the difference between a ‘contig’ and a ‘unitig’?  
+  
+  
 - What is the difference between a ‘contig’ and a ‘scaffold’?
 - What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
 - Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
