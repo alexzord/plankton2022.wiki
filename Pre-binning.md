@@ -13,7 +13,13 @@ For trimming of low-quality bases, a sliding window of 5 nucleotides was used, w
 
 ### Trimmed reads QC
 
-Trimming removed ca 50% of the paired reads, with another 4-20% left as unpaired reads. In general, all reads maintain high quality (Q >= 30) and sufficient numbers of them remain for future analysis. Some reads were, however, shortened to as few as 20 nt (figure 2).
+Trimming removed ca 50% of the paired reads, with another 2-16% left as unpaired reads (see table 2). In general, all reads maintain high quality (Q >= 30) and sufficient numbers of them remain for future analysis. Some reads were, however, shortened to as few as 20 nt (figure 2).  
+
+**Table 2. Read numbers for untrimmed and trimmed RNA samples.**
+|Sample name| Environment| Untrimmed reads| Trimmed paired| Trimmed unpaired forward| Trimmed unpaired reverse|
+|-----------|------------|----------------|---------------|-------------------------|-------------------------|
+|SRR4342137|Oxic|1,304,686|685,579|208,894|37,778|
+|SRR4342139|Hypoxic|1,213,040|585,534|190,170|31,096|
 
 ![rna_trimmed_combined_qc_graphs](https://user-images.githubusercontent.com/98015009/161735935-a1d51554-2b3c-4838-aa61-b3a577dd5ca5.png)
 _Figure 2. QC analysis graphs for the same representative sample as in figure 1. (A) Frequency of reads by average read quality for whole read, span 30 <= Q <= 40. (B) Position specific quality distribution. (C) Distributions of trimmed read lengths._
@@ -29,15 +35,15 @@ Interestingly, there are two clear peaks in mean GC content in DNA reads at 36% 
 _Figure 4. Comparison of GC content in paired RNA and DNA reads from the oxic and hypoxic samples._
 
 ### DNA assembly
-Assembly into contigs was done using Megahit v1.2.9. Results are presented in table 2.  
-**Table 2. Megahit assembly results for the two samples.**
+Assembly into contigs was done using Megahit v1.2.9. Results are presented in table 3.  
+**Table 3. Megahit assembly results for the two samples.**
 
-| Sample | Total contigs | Total (bp) | min (bp) | max (bp) | Average (bp) | N50 (bp) |
-|--------|---------------|------------|----------|----------|--------------|----------|
-|Oxic| 161952 |123859441 |200 |131335 |764 |824 |
-|Hypoxic|166148 |150487838 |200 |266140 |905 |1156 |
+| Sample name | Environment | Total contigs | Total (bp) | min (bp) | max (bp) | Average (bp) | N50 (bp) |
+|-------------|-------------|---------------|------------|----------|----------|--------------|----------|
+|SRR4342129|Oxic| 161,952 |123,859,441 |200 |131,335 |764 |824 |
+|SRR4342133|Hypoxic|166,148 |150,487,838 |200 |266,140 |905 |1,156 |
 
-## Answers to manual questions
+## Answers to student manual questions
 ### FastQC
  - What is the structure of a FASTQ file?  
 
@@ -63,6 +69,34 @@ I believe I have extensively answered this question on this page already. Trimme
 
  - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?  
 
-The reduction of quality at the end of the read can be caused by missed bases when sequencing by synthesis, i.e. if the polymerase misses to incorporate a fluorescent base at one point, that particular strand will be out of sync with the other strands in the local cluster on the chip. This will mix other colours into the readout from the cluster, making the base calling less certain. Trimming the uncertain bases off the reads will ensure that they do not cause issues downstream. Nonetheless, a Phred score of 40 implies a 0.01% risk that the base is incorrect. Given that the contigs in e.g. the oxic sample consist of 95 million bases, even "perfect" quality for every one of them would imply that 9,500 bases are called incorrectly. This could cause issues when calling gene variants. This could be solved by deeper coverage and creating a consensus, but is not necessary for our project since we are not interested in particular variants but more of what species are present and what genes they express. If one or a few bases are incorrect, the RNA reads will still align to the contigs.  
+The reduction of quality at the end of the read can be caused by missed bases when sequencing by synthesis, i.e. if the polymerase misses to incorporate a fluorescent base at one point, that particular strand will be out of sync with the other strands in the local cluster on the chip. This will mix other colours into the readout from the cluster, making the base calling less certain. The more bases are incorporated, the higher the risk that one is missed, which is why quality generally tapers off towards the end of the read. Trimming the uncertain bases off the reads will ensure that they do not cause issues downstream. Nonetheless, a Phred score of 40 implies a 0.01% risk that the base is incorrect. Given that the contigs in e.g. the oxic sample consist of 120 million bases, even "perfect" quality for every one of them would imply that 12,000 bases are called incorrectly. This could cause issues when calling gene variants. This could be solved by deeper coverage and creating a consensus, but is not necessary for our project since we are not interested in particular variants but more of what species are present and what genes they express. If one or a few bases are incorrect, the RNA reads will still align to the contigs.  
 Another issue in already trimmed data is read length. Some of the trimmed reads are as short as 20 bases, meaning that they could possibly overlap with reads from separate contigs/organisms. The assembler would thus not know where to place them. A solution is to increase the minimum read length after trimming, in which case these short reads would be removed entirely.
 
+### Trimmomatic
+- How many reads have been discarded after trimming?
+  
+  See table 2. Around half of the paired reads remain after trimming. Around 16% remain as unpaired forward reads, and around 2.5% remain as unpaired reverse reads. In total, for the oxic sample, 1,617,830 single reads remain (1,371,158 [2x685,579] paired and 246,672 unpaired) from a starting 2,609,372 reads (2x1,304,686), and for the hypoxic sample, 1,392,334 single reads remain (1,171,068 [2x585,534] paired and 221,266 unpaired) from a starting 2,426,080 reads (2x1,213,040), i.e. 991,542 reads were removed from the oxic sample and 1,033,746 reads were removed from the hypoxic sample.
+
+- How can this affect your future analyses and results?  
+
+  Removing almost half of the reads will impact the discovery of rare organisms and lowly expressed genes, since little data may remain to support their existence. However, removing low quality reads is essential for trusting the conclusions drawn from the data.
+  
+- How is the quality of your data after trimming?  
+  
+  I believe this question has extensively been answered on this page already. The trimmed reads all maintain high quality and all bases are within the 'green' zone of the graph (figure 2B).
+
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do?  
+  
+  LEADING: Takes a integer (Phred score) as an argument and trims off all bases from the beginning of the read if it finds a base that falls below the specified threshold, starting from that base.  
+  TRAILING: Same, as LEADING, but for the tail of the read (i.e. trims off all bases from the end of the read).  
+  SLIDINGWINDOW: Takes two arguments - the size of the window and the threshold, both integers. Will check the quality of the sequence in a sliding window starting from the beginning of the read, and, if the average quality of the bases falls below a certain threshold, it will trim away all bases after and including the window.
+
+### Megahit
+- What information can you get from the plots and reports given by the assembler (if you get any)?
+- What intermediate steps generate informative output about the assembly?
+- How many contigs do you expect? How many do you obtain?
+- What is the difference between a ‘contig’ and a ‘unitig’?
+- What is the difference between a ‘contig’ and a ‘scaffold’?
+- What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
+- Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
+- How different do different assemblers perform for the same data?
