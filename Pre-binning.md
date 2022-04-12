@@ -29,10 +29,40 @@ Interestingly, there are two clear peaks in mean GC content in DNA reads at 36% 
 _Figure 4. Comparison of GC content in paired RNA and DNA reads from the oxic and hypoxic samples._
 
 ### DNA assembly
-Assembly into contigs was done using Megahit v1.2.9. Results are presented in table 2.
+Assembly into contigs was done using Megahit v1.2.9. Results are presented in table 2.  
 **Table 2. Megahit assembly results for the two samples.**
 
 | Sample | Total contigs | Total (bp) | min (bp) | max (bp) | Average (bp) | N50 (bp) |
 |--------|---------------|------------|----------|----------|--------------|----------|
 |Oxic| 161952 |123859441 |200 |131335 |764 |824 |
 |Hypoxic|166148 |150487838 |200 |266140 |905 |1156 |
+
+## Answers to manual questions
+### FastQC
+ - What is the structure of a FASTQ file?  
+
+[read name and metadata]  
+[...SEQUENCE...]  
++  
+[...QUALITY...]  
+
+ - How is the quality of the data stored in the FASTQ files? How are paired reads identified?  
+  
+The quality is stored in the last line, where ASCII+33 characters represent the quality of each base, determined and recorded directly on the sequencing machine. For paired reads identification, see the examples below:  
+  
+Forward read name/metadata:  
+`@SRR4342137.1/1 MADRID:252:C5PKHACXX:7:1101:1450:2229 length=101`  
+Reverse read name/metadata:  
+`@SRR4342137.1/2 MADRID:252:C5PKHACXX:7:1101:1450:2229 length=101`  
+
+  The library name (SRR4342137) is followed by [read number] / 1 (forward) or 2 (reverse), i.e. all forward reads have names like SRR4342137.x/1, and all reverse reads have names like SRR4342137.x/2. They are identified as a pair if their `x`-number is the same.
+
+ - How is the quality of your data?  
+
+I believe I have extensively answered this question on this page already. Trimmed data is generally of very high quality, untrimmed data loses quality towards the end of the read.
+
+ - What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?  
+
+The reduction of quality at the end of the read can be caused by missed bases when sequencing by synthesis, i.e. if the polymerase misses to incorporate a fluorescent base at one point, that particular strand will be out of sync with the other strands in the local cluster on the chip. This will mix other colours into the readout from the cluster, making the base calling less certain. Trimming the uncertain bases off the reads will ensure that they do not cause issues downstream. Nonetheless, a Phred score of 40 implies a 0.01% risk that the base is incorrect. Given that the contigs in e.g. the oxic sample consist of 95 million bases, even "perfect" quality for every one of them would imply that 9,500 bases are called incorrectly. This could cause issues when calling gene variants. This could be solved by deeper coverage and creating a consensus, but is not necessary for our project since we are not interested in particular variants but more of what species are present and what genes they express. If one or a few bases are incorrect, the RNA reads will still align to the contigs.  
+Another issue in already trimmed data is read length. Some of the trimmed reads are as short as 20 bases, meaning that they could possibly overlap with reads from separate contigs/organisms. The assembler would thus not know where to place them. A solution is to increase the minimum read length after trimming, in which case these short reads would be removed entirely.
+
