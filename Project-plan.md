@@ -38,7 +38,7 @@ Space required? No clue.
 |Project plan       |29/3-2022|29/3-2022|
 |Data retrieval     |31/3-2022|29/3-2022|
 |DNA assembly       |5/4-2022 |1/4-2022|
-|Binning            |8/4-2022 ||
+|Binning            |8/4-2022 |13/4-2022|
 |Annotation         |15/4-2022||
 |Phylogeny          |19/4-2022||
 |RNA mapping        |22/4-2022||
