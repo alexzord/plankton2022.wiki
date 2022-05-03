@@ -39,9 +39,9 @@ Space required? No clue.
 |Data retrieval     |31/3-2022|29/3-2022|
 |DNA assembly       |5/4-2022 |1/4-2022|
 |Binning            |8/4-2022 |13/4-2022|
-|Annotation         |15/4-2022||
+|Annotation         |15/4-2022|3/5-2022|
 |Phylogeny          |19/4-2022||
-|RNA mapping        |22/4-2022||
+|RNA mapping        |22/4-2022|3/5-2022|
 |Expression analysis|29/4-2022||
 |Extra stuff        |13/5-2022||
 |Final presentation |18/5-2022||
