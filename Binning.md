@@ -13,3 +13,15 @@ Which bins:
 > ! SRR4342133: bin_10.fna  bin_13.fna  bin_17.fna  bin_19.fna  bin_22.fna  bin_29.fna  bin_30.fna  bin_4.fna  bin_5.fna  bin_6.fna  bin_7.fna  bin_9.fna
 
 As the bins in .fasta format would be often required in later steps, the bins were re-constructed from the 'final.contigs.fa' and contig IDs an saved, similarly to what has previously been done at runtime (see 04D).
+
+## Questions from manual
+### CheckM
+**How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**  
+CheckM uses a set of marker genes that it searches for in my bins. If it finds more copies that expected, this is telling of contamination. If it finds fewer copies than expected, this is telling of an incomplete assembly. The reliability of these generated values depends on the set of marker genes. Bacteria tend to duplicate their genes under certain (often stressful) conditions, so trusting the number of marker gene copies to be telling of completeness/contamination assumes that the set is selected so that these genes are never duplicated nor lost. The bins could be missing genes (or be contaminated with genes) outside of the marker gene set, so these values are decent approximations but are not conclusive.  
+**What is the difference between the estimates of “contamination” and “heterogeneity”?**  
+Contamination is the presence of excess marker genes, not expected in a pure sample. Heterogeneity is the fraction of the contaminating marker genes that are from a similar organism, e.g. a substrain of the species.
+**How precise are the taxonomic ID’s you initially got?**  
+They provide a rough estimate, but CheckM mostly shows higher order taxa, e.g. domain or phylum, which is far from identifying the organism.
+**Is it useful to have a rough ID of your assembled genome? Why?**  
+Yes, the approximate ID has helped me twice. First, it helped improve structural gene annotation by letting me specify which phylum the organism comes from when running prokka. Second, it helped me discard the placements of my bins done by phylophlan when using the CMG2122 database, as these were very much not in agreement with CheckM IDs. Instead, I chose the database that produced more coherent results, albeit with lower **XXXXXX** scores.
+
