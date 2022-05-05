@@ -16,7 +16,16 @@ As the bins in .fasta format would be often required in later steps, the bins we
 
 ## Questions from manual
 ### metabat
->>>
+
+Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?  
+Contig coverage is an estimate of how much of a given organism you had in your metagenomic data. Assuming that DNA-seq data is represented equally across the genome (as opposed to RNA-seq that has inherently uneven coverage), you would expect to see a similar representation of all parts of an organism's genome in your metagenomic data. This means that contigs coming from the same organism will have similar coverages, which helps grouping contigs.  
+Tetranucleotide frequency is a characteristic that can help distinguish the genomes of different organisms. Three nucleotides would simply tell one of the codon frequency (which could also be used to distinguish species, to some extent). Five nucleotides should technically work as well, but imply a wider space of possible sequences, which would require more data and more calculations.  
+Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.  
+Do the numbers add up? Is this expected? What does it mean?  
+
+
+
+
 ### CheckM
 **How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**  
 CheckM uses a set of marker genes that it searches for in my bins. If it finds more copies that expected, this is telling of contamination. If it finds fewer copies than expected, this is telling of an incomplete assembly. The reliability of these generated values depends on the set of marker genes. Bacteria tend to duplicate their genes under certain (often stressful) conditions, so trusting the number of marker gene copies to be telling of completeness/contamination assumes that the set is selected so that these genes are never duplicated nor lost. The bins could be missing genes (or be contaminated with genes) outside of the marker gene set, so these values are decent approximations but are not conclusive.  
