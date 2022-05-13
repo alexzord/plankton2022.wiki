@@ -24,11 +24,11 @@ Annotating using PhyloPhlAn did not work, so the annotation was instead done usi
 
 ## MetaPhlAn
 To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used. The most abundant domains were:  
-|Domain| TaxID | % abundance in oxic sample | % abundance in anoxic sample| comment |
+|Taxon| TaxID | % abundance in oxic sample | % abundance in anoxic sample| comment |
 |---|---|---|---|---|
-|k__Viruses    |  10239   |54.11478 |50.50512||
-|k__Bacteria    | 2      | 34.62693| 25.76211||
-|k__Archaea      |2157    |11.2583  |23.73277||
-|s__Cyprinid_herpesvirus_3|180230 | 17.14815 |16.54698 |most abundant species in both samples|
-|s__Candidatus_Heimdallarchaeota_archaeon|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
-|s__Synechococcus_sp_RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
+|Viruses    |  10239   |54.11478 |50.50512||
+|Bacteria    | 2      | 34.62693| 25.76211||
+|Archaea      |2157    |11.2583  |23.73277||
+|Cyprinid herpesvirus 3|180230 | 17.14815 |16.54698 |most abundant species in both samples|
+|Candidatus Heimdallarchaeota archaeon|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
+|Synechococcus sp RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
