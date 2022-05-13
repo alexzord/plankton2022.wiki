@@ -8,8 +8,9 @@ The .bam files from bwa and the .gff files from eggNOGmapper were used to count 
  - 1229909.NSED_08500: uncharacterized protein (1700 aa) from Nitrosopumilus sediminis, presumably exported  
  - 436308.Nmar_1308: Enoyl-CoA hydratase/isomerase from Nitrosopumilus maritimus involved in fatty acid oxidation  
 
-![plot](https://user-images.githubusercontent.com/98015009/168308038-842ce321-11bc-4ed3-9011-bf0b9c68fce7.png)
-The top 10 expressed genes in each sample that were annotated were:
+![plot](https://user-images.githubusercontent.com/98015009/168308038-842ce321-11bc-4ed3-9011-bf0b9c68fce7.png)  
+The top 10 expressed genes in each sample that were annotated were the same for both samples:  
+  
 |Oxic sample| Counts | Anoxic sample |Counts|
 |---|---|---|---|
 |1028803.GG9_05750 | 538| 1028803.GG9_05750 |404|
