@@ -17,8 +17,9 @@ Annotating using PhyloPhlAn did not work, so the annotation was instead done usi
 // Due to duplications of contigs present in the .fna files, alternative .fna files created by prokka were used.
 
 ## MetaPhlAn
-To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used. The most abundant domains were:
+To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used. The most abundant domains were:  
 |Domain| TaxID | % abundance in oxic sample | % abundance in anoxic sample|
+|---|---|---|---|
 |k__Viruses    |  10239   |54.11478 |50.50512|
 |k__Bacteria    | 2      | 34.62693| 25.76211|
 |k__Archaea      |2157    |11.2583  |23.73277|
