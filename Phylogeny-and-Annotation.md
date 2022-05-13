@@ -34,7 +34,7 @@ To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.
 |Candidatus Heimdallarchaeota archaeon|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
 |Synechococcus sp RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
 
-MetaPhlAn output (.biom format) was later used in GraPhlAn (script 12D_exporttographlan.job) to create the phylogenetic trees below:
+MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script 12D_exporttographlan.job) to create the phylogenetic trees below:
 ![graphlan_comb](https://user-images.githubusercontent.com/98015009/168288448-58d96335-fe2a-469b-83da-7a9bd24eead7.png)
 From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detect viral taxa were some kind of phage.
 
