@@ -23,12 +23,18 @@ Annotating using PhyloPhlAn did not work, so the annotation was instead done usi
 // Due to duplications of contigs present in the .fna files, alternative .fna files created by prokka were used.
 
 ## MetaPhlAn
-To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used. The most abundant domains were:  
+To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used (script 11D_metaphlan.job). The most abundant domains were:  
+
 |Taxon| TaxID | % abundance in oxic sample | % abundance in anoxic sample| comment |
 |---|---|---|---|---|
 |Viruses    |  10239   |54.11478 |50.50512||
 |Bacteria    | 2      | 34.62693| 25.76211||
 |Archaea      |2157    |11.2583  |23.73277||
-|Cyprinid herpesvirus 3|180230 | 17.14815 |16.54698 |most abundant species in both samples|
+|Cyprinid herpesvirus 3 (KHV)|180230 | 17.14815 |16.54698 |most abundant species in both samples|
 |Candidatus Heimdallarchaeota archaeon|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
 |Synechococcus sp RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
+
+MetaPhlAn output (.biom format) was later used in GraPhlAn (script 12D_exporttographlan.job) to create the phylogenetic trees below:
+![graphlan_comb](https://user-images.githubusercontent.com/98015009/168288448-58d96335-fe2a-469b-83da-7a9bd24eead7.png)
+From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detect viral taxa were some kind of phage.
+
