@@ -12,4 +12,15 @@ Phylogenetic placement of bins was done with phylophlan v3.0.2, included in the 
 
 The reference genomes were used to construct a phylogenetic tree using phylophlan, see script 09D. Prior to this, bin extensions were changed from .fa to .fna using the script fa_to_fna.sh to make phylophlan recognize them. Additionally, `sed "s/-//g"` was run on all to remove "--", present in the file from an unknown source (script remove_--.sh).
 
+Annotating using PhyloPhlAn did not work, so the annotation was instead done using the ezTree pipeline:
+
 // Due to duplications of contigs present in the .fna files, alternative .fna files created by prokka were used.
+
+## MetaPhlAn
+To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used. The most abundant domains were:
+|Domain| TaxID | % abundance in oxic sample | % abundance in anoxic sample|
+|k__Viruses    |  10239   |54.11478 |50.50512|
+|k__Bacteria    | 2      | 34.62693| 25.76211|
+|k__Archaea      |2157    |11.2583  |23.73277|
+
+
