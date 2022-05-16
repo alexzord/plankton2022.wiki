@@ -22,6 +22,8 @@ Annotation was attempted using the ezTree pipeline (script `10D_ezTree.job`) wit
  > Gblocks v 0.91b: eliminate poorly aligned sequences  >  
  > FastTree v2.1.10: build a tree
 
+This required a manual download of both the ezTree script ([ezTree git](https://github.com/yuwwu/ezTree)) and [Gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html).  
+
 According to ezTree output, there was not a single common Pfam family present in all of the genomes/bins supplied. The ezTree pipeline was re-ran (script 10DS_ezTree.job), excluding bins that were less than 80% complete according to CheckM.
 
 ## MetaPhlAn
@@ -36,7 +38,7 @@ To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.
 |Candidatus Heimdallarchaeota archaeon|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
 |Synechococcus sp RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
 
-MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script 12D_exporttographlan.job) to create the phylogenetic trees below:
+MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script 12D_exporttographlan.job) to create the phylogenetic trees below. Running the script requires a manual download of export2graphlan.py ([GitHub](https://github.com/SegataLab/export2graphlan))
 ![graphlan_comb](https://user-images.githubusercontent.com/98015009/168288448-58d96335-fe2a-469b-83da-7a9bd24eead7.png)
 From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detected viral taxa were some kind of phage.
 
