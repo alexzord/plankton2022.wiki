@@ -24,10 +24,13 @@ Annotation was attempted using the ezTree pipeline (script `10D_ezTree.job`) wit
 
 This required a manual download of both the ezTree script ([ezTree git](https://github.com/yuwwu/ezTree)) and [Gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html).  
 
-According to ezTree output, there was not a single common Pfam family present in all of the genomes/bins supplied. The ezTree pipeline was re-ran (script 10DS_ezTree.job), excluding bins that were less than 80% complete according to CheckM.
+According to ezTree output, there was not a single common Pfam family present in all of the genomes/bins supplied. The ezTree pipeline was re-ran (script `10DS_ezTree.job`), excluding bins that were less than 80% complete according to CheckM.
+
+### PhyloPhlAn v0.99
+As neither PhyloPhlAn v3.x nor ezTree were delivering results (and the deadlines are approaching!), PhyloPhlAn v0.99 was also used to generate a tree using the script `13D_phylophlan99.job`.
 
 ## MetaPhlAn
-To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used (script 11D_metaphlan.job). The most abundant domains were:  
+To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used (script `11D_metaphlan.job`). The most abundant domains were:  
 
 |Taxon| TaxID | % abundance in oxic sample | % abundance in anoxic sample| comment |
 |---|---|---|---|---|
@@ -38,7 +41,7 @@ To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.
 |Candidatus Heimdallarchaeota archaeon|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
 |Synechococcus sp RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
 
-MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script 12D_exporttographlan.job) to create the phylogenetic trees below. Running the script requires a manual download of export2graphlan.py ([GitHub](https://github.com/SegataLab/export2graphlan))
+MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script `12D_exporttographlan.job`) to create the phylogenetic trees below. Running the script requires a manual download of export2graphlan.py ([GitHub](https://github.com/SegataLab/export2graphlan))
 ![graphlan_comb](https://user-images.githubusercontent.com/98015009/168288448-58d96335-fe2a-469b-83da-7a9bd24eead7.png)
 From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detected viral taxa were some kind of phage.
 
