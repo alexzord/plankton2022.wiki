@@ -1,6 +1,6 @@
 ## RNA read processing
 ### Untrimmed reads QC
-All reads were 101bp exactly. There were no undetermined bases (N) in any read. The peak of average quality per read (highest number of reads) was at Q = 37 (see figure 1A).
+QC for both RNA and DNA reads was done using scrit `00_fastqc.job`. All RNA reads were 101bp exactly. There were no undetermined bases (N) in any read. The peak of average quality per read (highest number of reads) was at Q = 37 (see figure 1A).
 
 For forward reads (index 1), most reads had good quality (average Q > 30) across all bases for the first 70 nucleotides. For reverse reads (index 2), an equal level of quality was maintained for the first 50-60 bases (see figure 1B).
 ![fastqc_rna_untrimmed_merged](https://user-images.githubusercontent.com/98015009/160681252-a0d324e2-8f9a-4f2b-87a6-432ac24dce01.png)
@@ -35,7 +35,7 @@ Interestingly, there are two clear peaks in mean GC content in DNA reads at 36% 
 _Figure 4. Comparison of GC content in paired RNA and DNA reads from the oxic and hypoxic samples._
 
 ### DNA assembly
-Assembly into contigs was done using Megahit v1.2.9. Results are presented in table 3.  
+Assembly into contigs was done using Megahit v1.2.9 (script `01D_megahit_multiplex.job`). Asssembly evaluation was done using metaquast (quast v5.0.2, script `02D_metaquast.job`), a summary of which is presented in table 3.  
 **Table 3. Megahit assembly results for the two samples.**
 
 | Sample name | Environment | Total contigs | Total (bp) | min (bp) | max (bp) | Average (bp) | N50 (bp) |
