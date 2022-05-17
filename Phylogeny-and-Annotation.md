@@ -27,7 +27,7 @@ This required a manual download of both the ezTree script ([ezTree git](https://
 According to ezTree output, there was not a single common Pfam family present in all of the genomes/bins supplied. The ezTree pipeline was re-ran (script `10DS_ezTree.job`), excluding bins that were less than 80% complete according to CheckM.
 
 ### PhyloPhlAn v0.99
-As neither PhyloPhlAn v3.x nor ezTree were delivering results (and the deadlines are approaching!), PhyloPhlAn v0.99 was also used to generate a tree using the script `13D_phylophlan99.job`.
+As neither PhyloPhlAn v3.x nor ezTree were delivering results (and the deadlines are approaching!), PhyloPhlAn v0.99 was also used to generate a tree using the script `13D_phylophlan99.job`. The bins were integrated into the PhyloPhlAn tree, containing over 3000 bacterial and archaeal organisms. Snapshots of where some of the most highly confident placements are shown below.
 
 ## MetaPhlAn
 To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used (script `11D_metaphlan.job`). The most abundant domains were:  
