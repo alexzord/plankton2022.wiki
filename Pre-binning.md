@@ -105,10 +105,15 @@ Another issue in already trimmed data is read length. Some of the trimmed reads 
 - What is the difference between a ‘contig’ and a ‘unitig’?  
   
   
-- What is the difference between a ‘contig’ and a ‘scaffold’?
+- What is the difference between a ‘contig’ and a ‘scaffold’?  
 - What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?  
+  
 K-mers are pieces of sequence with length k. A small k-mer will allow you to find many sequences that belong together since a small k-mer will allow you to find more 'overlaps'. The de Bruijn graph you have to solve becomes, however, more complex. Choosing a big k-mer will result in an simpler graph, but you might miss reads that belong together, even though the ones that you do assemble are more likely to be assembled correctly. Which one you should use depends mostly on the error rate - small k-mers are better fit for high error rate since a 100% k-mer match is required for assembly and a high error rate will make it harder to find 100% matches using a longer k-mer, even though the sequences might indeed belong together.  
+  
 - Some assemblers can include a read-correction step before doing the assembly. What is this step doing?  
-If you have a good coverage, you can correct reads via consensus by looking at other reads covering the same are of the genome.  
+  
+If you have a good coverage, you can correct reads via consensus by looking at other reads covering the same are of the genome.   
+  
 - How different do different assemblers perform for the same data?  
+  
 The two main principles for assembly are consensus overlap and de Bruijn graphs. Consensus overlap works better for long reads with, presumably, long overlaps. de Bruijn graphs work better for short reads, also because these are generally more accurate than long reads. Since de Bruijn graphs are based on k-mers, long reads with many k-mers produce large graphs which are hard to solve. Additionally, due to the lower accuracy, the solution might not be correct since the k-mers that the graphs are based on could be incorrect themselves.
