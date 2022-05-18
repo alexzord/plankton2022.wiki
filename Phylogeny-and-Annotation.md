@@ -31,6 +31,18 @@ According to ezTree output, there was not a single common Pfam family present in
 ### PhyloPhlAn v0.99
 As neither PhyloPhlAn v3.x nor ezTree were delivering results (and the deadlines are approaching!), PhyloPhlAn v0.99 was also used to generate a tree using the script `13D_phylophlan99.job`. The bins were integrated into the PhyloPhlAn tree, containing over 3000 bacterial and archaeal organisms. Snapshots of where some of the most highly confident placements are shown below, as well as a 'full size' tree. Bin labels were added manually to the annotation file afterwards.  
 
+![129_bin2+133_bin29](https://user-images.githubusercontent.com/98015009/168990625-75982413-69c6-4afc-aee8-91df3b894b14.PNG)
+Figure 1a. Placement of oxic sample (SRR4342129) bin 2 (75% complete, 8% contaminated) and anoxic sample (SRR4342133) bin 29 (97% complete, 4% contaminated).  
+
+![129_bin3+129_bin8+133_bin4](https://user-images.githubusercontent.com/98015009/168991138-1546ed25-6dd6-40e0-b69a-105c9895f21f.PNG)
+Figure 1b. Placement of oxic sample (SRR4342129) bin 3 (88% complete, 17% contaminated) and bin 8 (73% complete, 9% contaminated) and anoxic sample (SRR4342133) bin 4 (71% complete, 6% contaminated).  
+
+![133_bin19](https://user-images.githubusercontent.com/98015009/168991630-e348b604-236b-4db8-9ab2-ccbe0bf50840.PNG)
+Figure 1c. Placement of anoxic sample (SRR4342133) bin 19 (99% complete, 1% contaminated). The best compiled bin according to CheckM.  
+
+![133_bin9+129_bin12](https://user-images.githubusercontent.com/98015009/168991950-281e5eb9-75bf-4955-abe8-56969efea0f0.PNG)
+Figure 1a. Placement of oxic sample (SRR4342129) bin 12 (81% complete, 1% contaminated) and anoxic sample (SRR4342133) bin 9 (68% complete, 1% contaminated). The phylogenetic placement of these was poorly determined, but the most expressed gene (biotin carboxylase) in both samples originated from these two bins (see RNA expression chapter of Wiki).
+
 PhyloPhlAn v0.99 was also used to make a tree with proteomes downloaded using the same `request.txt` file for `cart.py` with the `--aminoacid` option, similar to what has previously been attempted with PhyloPhlAn3 and ezTree. Unfortunately, it seems that the organisms we found are too distantly related for a phylogenetic tree to be constructed using only ~50 genomes. The tree below was annotated using the summary file created by `cart.py`, see script `tree_annot.sh` for creating an annotation file for FigTree (bins added manually to the annotation file afterwards). Archaea are blatantly placed among bacteria, meaning that little phylogenetic information can be retrieved from the tree.
 
 ## MetaPhlAn
