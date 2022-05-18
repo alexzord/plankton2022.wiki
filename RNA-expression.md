@@ -10,21 +10,21 @@ A total 2263 genes were found in both samples, and 822 of these were expressed (
 
 The counts were visualized using the script `countgraph.R` (to run from shell: `05R_countplot.sh`) with R v4.1.1, where 4 genes with good support for differential expression were marked in red:  
  - 436308.Nmar_1650: uncharacterized transmembrane protein from _Nitrosopumilus maritimus_ (Archaeon) co-occuring with a copper-binding electron shuttle protein [UniProt: A9A1N1]  
- - 754436.JCM19237_3093: uncharacterized protein (67 aa) from `Photobacterium aphoticum` (Vibrionales) [UniProt: A0A090QXV1]   
- - 1229909.NSED_08500: uncharacterized protein (1700 aa) from `Nitrosopumilus sediminis`, presumably exported [UniProt: K0BEM8]  
- - 436308.Nmar_1308: Enoyl-CoA hydratase/isomerase from N`itrosopumilus maritimus` involved in fatty acid oxidation [UniProt: A9A2G5]  
+ - 754436.JCM19237_3093: uncharacterized protein (67 aa) from _Photobacterium aphoticum_ (Vibrionales) [UniProt: A0A090QXV1]   
+ - 1229909.NSED_08500: uncharacterized protein (1700 aa) from _Nitrosopumilus sediminis_, presumably exported [UniProt: K0BEM8]  
+ - 436308.Nmar_1308: Enoyl-CoA hydratase/isomerase from _Nitrosopumilus maritimus_ involved in fatty acid oxidation [UniProt: A9A2G5]  
 Protein functions were found by searching for the latter part of the gene ID (e.g. Nmar_1650) in UniProt.  
 
 Two genes that are highly expressed in one sample but not expressed (although annotated) in the other were marked in blue:  
  - 436308.Nmar_0479: Phosphate ABC transporter, periplasmic phosphate-binding protein from _Nitrosopumilus maritimus_, expressed only in the oxic sample
- - 388739.RSK20926_006554: Cystathionine beta-lyase/cystathionine gamma-synthase from `Roseobacter sp.` SK209-2-6, expressed only in the anoxic sample
+ - 388739.RSK20926_006554: Cystathionine beta-lyase/cystathionine gamma-synthase from _Roseobacter sp._ SK209-2-6, expressed only in the anoxic sample
 
 ![Rplot01](https://user-images.githubusercontent.com/98015009/169050996-66e00f81-f4ba-4dca-81ea-db1560b7b9b8.png)  
 Figure 1. R plot of genes identified in both samples and expressed in at least one of the samples.  
 Table 1. The top 10 expressed genes in each sample that were annotated were the same for both samples.
 |Oxic sample| Counts | Anoxic sample |Counts| Species|
 |---|---|---|---|---|
-|1028803.GG9_0575 | 538| 1028803.GG9_0575 |404|H_aemophilus haemolyticus_|
+|1028803.GG9_0575 | 538| 1028803.GG9_0575 |404|_Haemophilus haemolyticus_|
 |1033806.HTIA_0595  |364| 1033806.HTIA_0595| 214|_Halorhabdus tiamatea_|
 |1045009.AFXQ01000028_gene1856 |360| 1045009.AFXQ01000028_gene1856 |198|_Citricoccus sp. CH26A_|
 |1048339.KB913029_gene3572 |298| 1048339.KB913029_gene3572|  190| _Sporichthya polymorpha_ DSM 43042|
