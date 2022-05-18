@@ -43,7 +43,10 @@ Figure 1c. Placement of anoxic sample (SRR4342133) bin 19 (99% complete, 1% cont
 ![133_bin9+129_bin12](https://user-images.githubusercontent.com/98015009/168991950-281e5eb9-75bf-4955-abe8-56969efea0f0.PNG)
 Figure 1a. Placement of oxic sample (SRR4342129) bin 12 (81% complete, 1% contaminated) and anoxic sample (SRR4342133) bin 9 (68% complete, 1% contaminated). The phylogenetic placement of these was poorly determined, but the most expressed gene (biotin carboxylase) in both samples originated from these two bins (see RNA expression chapter of Wiki).
 
-PhyloPhlAn v0.99 was also used to make a tree with proteomes downloaded using the same `request.txt` file for `cart.py` with the `--aminoacid` option, similar to what has previously been attempted with PhyloPhlAn3 and ezTree. Unfortunately, it seems that the organisms we found are too distantly related for a phylogenetic tree to be constructed using only ~50 genomes. The tree below was annotated using the summary file created by `cart.py`, see script `tree_annot.sh` for creating an annotation file for FigTree (bins added manually to the annotation file afterwards). Archaea are blatantly placed among bacteria, meaning that little phylogenetic information can be retrieved from the tree.
+PhyloPhlAn v0.99 was also used to make a tree with proteomes downloaded using the same `request.txt` file for `cart.py` with the `--aminoacid` option, similar to what has previously been attempted with PhyloPhlAn3 and ezTree. To make the slightly more readable, annotation was terminated at the 6th level of annotation (levels vary between taxonomy entries, 6th level stretching from family to species). If given more time, I would fix this issue which lies in how `cart.py` summarizes the data.
+![smalltree nwk](https://user-images.githubusercontent.com/98015009/169141404-ffbcccd7-3db0-4d74-b82f-3b4c206e36d5.png)
+
+
 
 ## MetaPhlAn
 To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used (script `11D_metaphlan.job`). The most abundant domains were:  
