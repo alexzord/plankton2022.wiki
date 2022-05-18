@@ -5,7 +5,7 @@ RNA reads were mapped against bins using bwa v0.7.17 and the bam files were merg
 ## Read counting
 The .bam files from bwa and the .gff files from eggNOGmapper were used to count the number of reads for every annotated gene through htseq-count 0.12.4 (script `04RX_htseq-count.job`). To be able to combine expression from all bins (and to compare one sample to the other), the IDs given to the annotated genes were replaced with their names (script `gff_ids_fix.sh`). The counts were aggregated for each bin (paired and unpaired reads) and for each sample using the script `combPS.sh` and `comb_sample.sh`, respectively. If a gene was detected but no annotation could be provided by eggNOGmapper, the ID could not be replaced, and thus the aggregate read count would be a mix of several different genes that could not be annotated, but, by chance, shared the same generic ID given to them by eggNOGmapper (e.g. 1_4). Curiously, these unidentified mixtures of gene counts were the 'most expressed' among genes present in both samples, some of them reaching counts in the thousands, but they are ignored in further analyses as their counts cannot be linked to a protein nor to a bin.
 
-### Genes present in both samples and expressed in at least one of them
+### Genes present in both samples
 A total 2263 genes were found in both samples, and 822 of these were expressed (count > 0) in either of the samples.  
 
 The counts were visualized using the script `countgraph.R` (to run from shell: `05R_countplot.sh`) with R v4.1.1, where 4 genes with good support for differential expression were marked in red:  
@@ -41,7 +41,7 @@ The most expressed gene(1028803.GG9_0575, biotin carboxylase; Uniprot: F9GNE6), 
   
 Blasting the protein sequence for the predicted gene produced several results with low identity (<=50%), the top hit being a biotin carboxylase from Zooshikella ganghwensis, a marine bacterium. Simultaneously, phylophlan placed both oxic bin 12 and anoxic bin 9 among archaea, with 'incomplete confidence', failing to even identify the domain of these bins. Taken together with the 'wild mix' of identified proteins in the contig and the high level of completeness and low contamination (see /results/Checkm/... or 'Phylogeny and Annotation' wiki), the error could still be both in the annotation, as the found coding sequences have low identity to previously identified sequences, and the assembly, due to the difficulty in placing the bins in a phylogeny.
 
-### Presence in only one sample
+### Genes present in only one sample
 Some genes were identified in only one of the samples and the expression of these genes can thus not be compared between the two samples. Interestingly, these genes were the most highly expressed (table 3).   
 
 Table 2. Total, unique, and unique expressed genes for each sample.  
