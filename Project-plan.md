@@ -16,11 +16,11 @@ This project is based on the paper "Metabolic Roles of Uncultivated Bacterioplan
 |Metabat     |2     |30 min|
 |CheckM      |2     |2 h   |
 |Prokka      |2     |1 h   |
-|eggNOGmapper|?     |?     |
+|eggNOGmapper|6     |8 h   |
 |phylophlan  |2     |6 h   |
 |trimmomatic |2     |5 min |
-|HtSeq       |?     |?     |
-|DeSeq2      |?     |?     |
+|HtSeq       |2     |1 h   |
+|DeSeq2      |?     |?     | 
 
 * - bwa and samtools piped together, ca 2h total running time
 ## Data handling and organization
@@ -29,7 +29,8 @@ The data in this project is stored in three main folders:
 * Code --> code files for pipeline steps
 * Results --> Program output data in individual folders for each step
 
-Space required? No clue.
+Space required? No clue.  
+My final project directory turned out to be 20GB, + 2GB on external 'nobackup' storage.
 
 ## Checkpoints
 
@@ -40,10 +41,10 @@ Space required? No clue.
 |DNA assembly       |5/4-2022 |1/4-2022|
 |Binning            |8/4-2022 |13/4-2022|
 |Annotation         |15/4-2022|3/5-2022|
-|Phylogeny          |19/4-2022||
+|Phylogeny          |19/4-2022|19/5-2022|
 |RNA mapping        |22/4-2022|3/5-2022|
-|Expression analysis|29/4-2022||
-|Extra stuff        |13/5-2022||
+|Expression analysis|29/4-2022|19/5-2022|
+|Extra stuff        |13/5-2022|a little everywhere|
 |Final presentation |18/5-2022||
 
  
