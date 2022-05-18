@@ -16,8 +16,8 @@ Two genes that are highly expressed in one sample but not expressed (although an
  - 436308.Nmar_0479: Phosphate ABC transporter, periplasmic phosphate-binding protein from Nitrosopumilus maritimus, expressed only in the oxic sample
  - 388739.RSK20926_006554: Cystathionine beta-lyase/cystathionine gamma-synthase from Roseobacter sp. SK209-2-6, expressed only in the anoxic sample
 
-![Rplot01](https://user-images.githubusercontent.com/98015009/169050996-66e00f81-f4ba-4dca-81ea-db1560b7b9b8.png)
-  
+![Rplot01](https://user-images.githubusercontent.com/98015009/169050996-66e00f81-f4ba-4dca-81ea-db1560b7b9b8.png)  
+Figure 1. R plot of genes identified in both samples and expressed in at least one of the samples.  
 Table 1. The top 10 expressed genes in each sample that were annotated were the same for both samples.
 |Oxic sample| Counts | Anoxic sample |Counts| Species|
 |---|---|---|---|---|
