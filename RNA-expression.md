@@ -35,24 +35,14 @@ The most expressed gene(1028803.GG9_0575, biotin carboxylase; Uniprot: F9GNE6), 
 Some genes were identified in only one of the samples and the expression of these genes can thus not be compared between the two samples. Interestingly, these genes were the most highly expressed.  
 
 Table 2. Top three genes present in only one of the samples.  
-**Oxic sample **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Anoxic sample**
-|GeneID|Count|Organism|Protein|GeneID|Count|Organism|Protein|
+|**OXIC SAMPLE** GeneID|Count|Organism|Protein|**ANOXIC SAMPLE** GeneID|Count|Organism|Protein|
 |---|---|---|---|---|---|---|---|
 |436308.Nmar_1259 |13602|Nitrosopumilus maritimus|Copper-containing nitrite reductase|436308.Nmar_1547|21062|Nitrosopumilus maritimus|uncharactarized|
 |1122244.AUGF01000070_gene943 |3246|Moraxella caprae|uncharactarized*|1229909.NSED_07060|5542|Candidatus Nitrosopumilus sediminis| Copper-containing nitrite reductase|
-|1131266.ARWQ01000004_gene1437 |1934|Marine Group I thaumarchaeote SCGC AB-629-I23| Multicopper oxidase|1229909.NSED_09340 |1574|Aspartokinase|
-* - orthologous to a cell wall hydrolase in Haemophilus haemolyticus, according to the [eggNOG database](http://eggnog5.embl.de/#/app/results#ENOG502AU0F_datamenu).
+|1131266.ARWQ01000004_gene1437 |1934|Marine Group I thaumarchaeote SCGC AB-629-I23| Multicopper oxidase|1229909.NSED_09340 |1574|Candidatus Nitrosopumilus sediminis| Aspartokinase|
+  
+'*'-> orthologous to a cell wall hydrolase in Haemophilus haemolyticus, according to the [eggNOG database](http://eggnog5.embl.de/#/app/results#ENOG502AU0F_datamenu).
 
-
-15493
-436308.Nmar_1547 
-21062
-5596
-1229909.NSED_07060 
-5542
-5688
-1229909.NSED_093401 
-1574
 
 Blasting the protein sequence for the predicted gene produced several results with low identity (<=50%), the top hit being a biotin carboxylase from Zooshikella ganghwensis, a marine bacterium. Simultaneously, phylophlan placed both oxic bin 12 and anoxic bin 9 among archaea, with 'incomplete confidence', failing to even identify the domain of these bins. Taken together with the 'wild mix' of identified proteins in the contig, the error likely lies in the assembly.
 
