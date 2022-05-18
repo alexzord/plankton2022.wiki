@@ -43,9 +43,14 @@ Figure 1c. Placement of anoxic sample (SRR4342133) bin 19 (99% complete, 1% cont
 ![133_bin9+129_bin12](https://user-images.githubusercontent.com/98015009/168991950-281e5eb9-75bf-4955-abe8-56969efea0f0.PNG)
 Figure 1a. Placement of oxic sample (SRR4342129) bin 12 (81% complete, 1% contaminated) and anoxic sample (SRR4342133) bin 9 (68% complete, 1% contaminated). The phylogenetic placement of these was poorly determined, but the most expressed gene (biotin carboxylase) in both samples originated from these two bins (see RNA expression chapter of Wiki).
 
+![plankton tree int nwk](https://user-images.githubusercontent.com/98015009/169166411-ec343e74-398e-4c17-bf52-69883eb3f649.png)
+Figure 2. Full tree produced by integrating the bins into the phylophlan tree. Bins are highlighted, as best as possible.
+
 PhyloPhlAn v0.99 was also used to make a tree with proteomes downloaded using the same `request.txt` file for `cart.py` with the `--aminoacid` option, similar to what has previously been attempted with PhyloPhlAn3 and ezTree. The download and tree construction was done using the script `14D_phyloOriginal.job`. The annotation file was created from the `cart.py` summary file using the script `tree_annot.sh` (bins added manually). To make the tree slightly more readable, annotation was terminated at the 6th level of annotation (levels vary between taxonomy entries, 6th level stretching from order to species). If given more time, I would fix this issue which lies in how `cart.py` summarizes the data.
-![smalltree nwk](https://user-images.githubusercontent.com/98015009/169141404-ffbcccd7-3db0-4d74-b82f-3b4c206e36d5.png)  
-Figure 2. A more spacious tree constructed from sample genomes downloaded from NCBI and visualized using FigTree v1.4.4. Bins are highlighted.  
+  
+![smalltree nwk](https://user-images.githubusercontent.com/98015009/169166587-81f14946-1667-4f33-ba56-4c9ce0e0ca3d.png)  
+
+Figure 3. A more spacious tree constructed from sample genomes downloaded from NCBI and visualized using FigTree v1.4.4. Bins are highlighted.  
   
 Bin 12 from SRR4342129 (oxic) and bin 9 from SRR4342133 (anoxic) seem to, once again, be the same species, but their placement is does not evoke much confidence as to what species they might be. Overall, this placement is in perfect agreement with the CheckM placement, i.e. all bins that CheckM claimed to be bacteria are bacteria, and all archaea are archaea. Furthermore, bins given a more precise phylogenetic placement still share it, e.g. bin 11 from SRR4342129 and bin 30 from SRR4342133, both from the order Actinomycetales, are placed together and among other orders from the same class (Actinomycetia). Interestingly, bins 10, 13, and 19 from SRR4342133, determined by CheckM to be gammaproteobacteria, are monophyletic with bin 6 (which was not given a placement more precise than it being a bacterium) and the families Chromatiaceae and Marinobacteraceae, which are also gammaproteobacteria. Therefore, we can infer that bin 6 also belongs to the same clade - gammaproteobacteria.
 
