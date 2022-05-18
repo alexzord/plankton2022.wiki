@@ -41,7 +41,7 @@ Figure 1b. Placement of oxic sample (SRR4342129) bin 3 (88% complete, 17% contam
 Figure 1c. Placement of anoxic sample (SRR4342133) bin 19 (99% complete, 1% contaminated). The best compiled bin according to CheckM.  
 
 ![133_bin9+129_bin12](https://user-images.githubusercontent.com/98015009/168991950-281e5eb9-75bf-4955-abe8-56969efea0f0.PNG)
-Figure 1a. Placement of oxic sample (SRR4342129) bin 12 (81% complete, 1% contaminated) and anoxic sample (SRR4342133) bin 9 (68% complete, 1% contaminated). The phylogenetic placement of these was poorly determined, but the most expressed gene (biotin carboxylase) in both samples originated from these two bins (see RNA expression chapter of Wiki).
+Figure 1a. Placement of oxic sample (SRR4342129) bin 12 (81% complete, 1% contaminated) and anoxic sample (SRR4342133) bin 9 (68% complete, 1% contaminated). The phylogenetic placement of these was poorly determined, but the most expressed gene (biotin carboxylase) in both samples originated from these two bins (see [RNA expression](https://github.com/alexzord/plankton2022/wiki/RNA-expression) chapter of Wiki).
 
 ![plankton tree int nwk](https://user-images.githubusercontent.com/98015009/169166411-ec343e74-398e-4c17-bf52-69883eb3f649.png)
 Figure 2. Full tree produced by integrating the bins into the phylophlan tree. Bins are highlighted, as best as possible.
@@ -52,7 +52,7 @@ PhyloPhlAn v0.99 was also used to make a tree with proteomes downloaded using th
 
 Figure 3. A more spacious tree constructed from sample genomes downloaded from NCBI and visualized using FigTree v1.4.4. Bins are highlighted.  
   
-Bin 12 from SRR4342129 (oxic) and bin 9 from SRR4342133 (anoxic) seem to, once again, be the same species, but their placement is does not evoke much confidence as to what species they might be. Overall, this placement is in perfect agreement with the CheckM placement, i.e. all bins that CheckM claimed to be bacteria are bacteria, and all archaea are archaea. Furthermore, bins given a more precise phylogenetic placement still share it, e.g. bin 11 from SRR4342129 and bin 30 from SRR4342133, both from the order Actinomycetales, are placed together and among other orders from the same class (Actinomycetia). Interestingly, bins 10, 13, and 19 from SRR4342133, determined by CheckM to be gammaproteobacteria, are monophyletic with bin 6 (which was not given a placement more precise than it being a bacterium) and the families Chromatiaceae and Marinobacteraceae, which are also gammaproteobacteria. Therefore, we can infer that bin 6 also belongs to the same clade - gammaproteobacteria.
+Bin 12 from SRR4342129 (oxic) and bin 9 from SRR4342133 (anoxic) seem to, once again, be the same species, but their placement is does not evoke much confidence as to what species they might be. Overall, this placement is in perfect agreement with the CheckM placement ([SRR4342129](https://github.com/alexzord/plankton2022/blob/main/results/checkm/SRR4342129/qa.out), [SRR4342133](https://github.com/alexzord/plankton2022/blob/main/results/checkm/SRR4342133/qa.out), i.e. all bins that CheckM claimed to be bacteria are bacteria, and all archaea are archaea. Furthermore, bins given a more precise phylogenetic placement still share it, e.g. bin 11 from SRR4342129 and bin 30 from SRR4342133, both from the order Actinomycetales, are placed together and among other orders from the same class (Actinomycetia). Interestingly, bins 10, 13, and 19 from SRR4342133, determined by CheckM to be Gammaproteobacteria, are monophyletic with bin 6 (which was not given a placement more precise than it being a bacterium) and the families Chromatiaceae and Marinobacteraceae, which are also Gammaproteobacteria. Therefore, we can infer that bin 6 also belongs to the same clade - Gammaproteobacteria.
 
 ## MetaPhlAn
 To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used (script `11D_metaphlan.job`). The most abundant domains were:  
@@ -63,8 +63,8 @@ To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.
 |Bacteria    | 2      | 34.62693| 25.76211||
 |Archaea      |2157    |11.2583  |23.73277||
 |Cyprinid herpesvirus 3 (KHV)|180230 | 17.14815 |16.54698 |most abundant species in both samples|
-|Candidatus Heimdallarchaeota archaeon|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
-|Synechococcus sp RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
+|_Candidatus Heimdallarchaeota archaeon_|2026747| 6.35703| 10.06412 | most abundant archaeon in both samples|
+|_Synechococcus sp_ RCC307|316278 | 10.47547| 9.75622 | most abundant bacterium in both samples|
 
 MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script `12D_exporttographlan.job`) to create the phylogenetic trees below. Running the script requires a manual download of export2graphlan.py ([GitHub](https://github.com/SegataLab/export2graphlan))
 ![graphlan_comb](https://user-images.githubusercontent.com/98015009/168288448-58d96335-fe2a-469b-83da-7a9bd24eead7.png)
