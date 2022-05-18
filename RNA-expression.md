@@ -9,37 +9,37 @@ The .bam files from bwa and the .gff files from eggNOGmapper were used to count 
 A total 2263 genes were found in both samples, and 822 of these were expressed (count > 0) in either of the samples.  
 
 The counts were visualized using the script `countgraph.R` (to run from shell: `05R_countplot.sh`) with R v4.1.1, where 4 genes with good support for differential expression were marked in red:  
- - 436308.Nmar_1650: uncharacterized transmembrane protein from Nitrosopumilus maritimus (Archaeon) co-occuring with a copper-binding electron shuttle protein [UniProt: A9A1N1]  
- - 754436.JCM19237_3093: uncharacterized protein (67 aa) from Photobacterium aphoticum (Vibrionales) [UniProt: A0A090QXV1]   
- - 1229909.NSED_08500: uncharacterized protein (1700 aa) from Nitrosopumilus sediminis, presumably exported [UniProt: K0BEM8]  
- - 436308.Nmar_1308: Enoyl-CoA hydratase/isomerase from Nitrosopumilus maritimus involved in fatty acid oxidation [UniProt: A9A2G5]  
+ - 436308.Nmar_1650: uncharacterized transmembrane protein from _Nitrosopumilus maritimus_ (Archaeon) co-occuring with a copper-binding electron shuttle protein [UniProt: A9A1N1]  
+ - 754436.JCM19237_3093: uncharacterized protein (67 aa) from `Photobacterium aphoticum` (Vibrionales) [UniProt: A0A090QXV1]   
+ - 1229909.NSED_08500: uncharacterized protein (1700 aa) from `Nitrosopumilus sediminis`, presumably exported [UniProt: K0BEM8]  
+ - 436308.Nmar_1308: Enoyl-CoA hydratase/isomerase from N`itrosopumilus maritimus` involved in fatty acid oxidation [UniProt: A9A2G5]  
 Protein functions were found by searching for the latter part of the gene ID (e.g. Nmar_1650) in UniProt.  
 
 Two genes that are highly expressed in one sample but not expressed (although annotated) in the other were marked in blue:  
- - 436308.Nmar_0479: Phosphate ABC transporter, periplasmic phosphate-binding protein from Nitrosopumilus maritimus, expressed only in the oxic sample
- - 388739.RSK20926_006554: Cystathionine beta-lyase/cystathionine gamma-synthase from Roseobacter sp. SK209-2-6, expressed only in the anoxic sample
+ - 436308.Nmar_0479: Phosphate ABC transporter, periplasmic phosphate-binding protein from _Nitrosopumilus maritimus_, expressed only in the oxic sample
+ - 388739.RSK20926_006554: Cystathionine beta-lyase/cystathionine gamma-synthase from `Roseobacter sp.` SK209-2-6, expressed only in the anoxic sample
 
 ![Rplot01](https://user-images.githubusercontent.com/98015009/169050996-66e00f81-f4ba-4dca-81ea-db1560b7b9b8.png)  
 Figure 1. R plot of genes identified in both samples and expressed in at least one of the samples.  
 Table 1. The top 10 expressed genes in each sample that were annotated were the same for both samples.
 |Oxic sample| Counts | Anoxic sample |Counts| Species|
 |---|---|---|---|---|
-|1028803.GG9_0575 | 538| 1028803.GG9_0575 |404|Haemophilus haemolyticus|
-|1033806.HTIA_0595  |364| 1033806.HTIA_0595| 214|Halorhabdus tiamatea|
-|1045009.AFXQ01000028_gene1856 |360| 1045009.AFXQ01000028_gene1856 |198|Citricoccus sp. CH26A|
-|1048339.KB913029_gene3572 |298| 1048339.KB913029_gene3572|  190| Sporichthya polymorpha DSM 43042|
-|1054217.TALC_00198  |242| 1054217.TALC_00198| 124|Thermoplasmatales archaeon BRNA1|
-|1054217.TALC_00212  |222| 1054217.TALC_00212 | 116|Thermoplasmatales archaeon BRNA1|
-|1054217.TALC_00233  |218| 1054217.TALC_00233 |110|Thermoplasmatales archaeon BRNA1|
-|1054217.TALC_00297 | 202| 1054217.TALC_00297| 102|Thermoplasmatales archaeon BRNA1|
-|1054217.TALC_01128 | 198| 1054217.TALC_01128| 96|Thermoplasmatales archaeon BRNA1|
-|1054217.TALC_01157|  184| 1054217.TALC_01157| 80|Thermoplasmatales archaeon BRNA1|
+|1028803.GG9_0575 | 538| 1028803.GG9_0575 |404|H_aemophilus haemolyticus_|
+|1033806.HTIA_0595  |364| 1033806.HTIA_0595| 214|_Halorhabdus tiamatea_|
+|1045009.AFXQ01000028_gene1856 |360| 1045009.AFXQ01000028_gene1856 |198|_Citricoccus sp. CH26A_|
+|1048339.KB913029_gene3572 |298| 1048339.KB913029_gene3572|  190| _Sporichthya polymorpha_ DSM 43042|
+|1054217.TALC_00198  |242| 1054217.TALC_00198| 124|_Thermoplasmatales archaeon_ BRNA1|
+|1054217.TALC_00212  |222| 1054217.TALC_00212 | 116|_Thermoplasmatales archaeon_ BRNA1|
+|1054217.TALC_00233  |218| 1054217.TALC_00233 |110|_Thermoplasmatales archaeon_ BRNA1|
+|1054217.TALC_00297 | 202| 1054217.TALC_00297| 102|_Thermoplasmatales archaeon_ BRNA1|
+|1054217.TALC_01128 | 198| 1054217.TALC_01128| 96|_Thermoplasmatales archaeon_ BRNA1|
+|1054217.TALC_01157|  184| 1054217.TALC_01157| 80|_Thermoplasmatales archaeon_ BRNA1|
 
 The order of genes sorted by count was identical for the 100 most expressed genes.  
 
-The most expressed gene(1028803.GG9_0575, biotin carboxylase; Uniprot: F9GNE6), belonged to Haemophilus haemolyticus (based on the taxonomic ID [1028803] and gene name [GG9_0575] given to the CDS by eggNOGmapper, which is a commensal bacterium that colonizes the human respiratory tract. If the eggNOGmapper annotation was indeed correct, both samples might have been contaminated by the researchers. However, eggNOGmapper found genes not only from different bacterial phyla in the same contigs (k105_60624, bin 12, oxic sample; k105_22484, bin 9, anoxic sample), but also from different realms, both Bacteria and Archaea. This finding puts into question the quality of the assembly or annotation.
+The most expressed gene(1028803.GG9_0575, biotin carboxylase; Uniprot: F9GNE6), belonged to _Haemophilus haemolyticus_ (based on the taxonomic ID [1028803] and gene name [GG9_0575] given to the CDS by eggNOGmapper, which is a commensal bacterium that colonizes the human respiratory tract. If the eggNOGmapper annotation was indeed correct, both samples might have been contaminated by the researchers. However, eggNOGmapper found genes not only from different bacterial phyla in the same contigs (k105_60624, bin 12, oxic sample; k105_22484, bin 9, anoxic sample), but also from different realms, both Bacteria and Archaea. This finding puts into question the quality of the assembly or annotation.
   
-Blasting the protein sequence for the predicted gene produced several results with low identity (<=50%), the top hit being a biotin carboxylase from Zooshikella ganghwensis, a marine bacterium. Simultaneously, phylophlan placed both oxic bin 12 and anoxic bin 9 among archaea, with 'incomplete confidence', failing to even identify the domain of these bins. Taken together with the 'wild mix' of identified proteins in the contig and the high level of completeness and low contamination (see /results/Checkm/... or 'Phylogeny and Annotation' wiki), the error could still be both in the annotation, as the found coding sequences have low identity to previously identified sequences, and the assembly, due to the difficulty in placing the bins in a phylogeny.
+Blasting the protein sequence for the predicted gene produced several results with low identity (<=50%), the top hit being a biotin carboxylase from _Zooshikella ganghwensis_, a marine bacterium. Simultaneously, phylophlan placed both oxic bin 12 and anoxic bin 9 among archaea, with 'incomplete confidence', failing to even identify the domain of these bins. Taken together with the 'wild mix' of identified proteins in the contig and the high level of completeness and low contamination (see /results/Checkm/... or 'Phylogeny and Annotation' wiki), the error could still be both in the annotation, as the found coding sequences have low identity to previously identified sequences, and the assembly, due to the difficulty in placing the bins in a phylogeny.
 
 ### Genes present in only one sample
 Some genes were identified in only one of the samples and the expression of these genes can thus not be compared between the two samples. Interestingly, these genes were the most highly expressed (table 3).   
@@ -56,11 +56,11 @@ The numbers and gene IDs in tables 2 and 3 were obtained by running the commente
 Table 3. Top three genes present in only one of the samples.  
 |**OXIC SAMPLE** GeneID|Count|Organism|Protein|**ANOXIC SAMPLE** GeneID|Count|Organism|Protein|
 |---|---|---|---|---|---|---|---|
-|436308.Nmar_1259 |13602|Nitrosopumilus maritimus|Copper-containing nitrite reductase|436308.Nmar_1547|21062|Nitrosopumilus maritimus|uncharactarized|
-|1122244.AUGF01000070_gene943 |3246|Moraxella caprae|uncharactarized*|1229909.NSED_07060|5542|Candidatus Nitrosopumilus sediminis| Copper-containing nitrite reductase|
-|1131266.ARWQ01000004_gene1437 |1934|Marine Group I thaumarchaeote SCGC AB-629-I23| Multicopper oxidase|1229909.NSED_09340 |1574|Candidatus Nitrosopumilus sediminis| Aspartokinase|
+|436308.Nmar_1259 |13602|_Nitrosopumilus maritimus_|Copper-containing nitrite reductase|436308.Nmar_1547|21062|_Nitrosopumilus maritimus_|uncharactarized|
+|1122244.AUGF01000070_gene943 |3246|_Moraxella caprae_|uncharactarized*|1229909.NSED_07060|5542|_Candidatus Nitrosopumilus sediminis_| Copper-containing nitrite reductase|
+|1131266.ARWQ01000004_gene1437 |1934|Marine Group I thaumarchaeote SCGC AB-629-I23| Multicopper oxidase|1229909.NSED_09340 |1574|_Candidatus Nitrosopumilus sediminis_| Aspartokinase|
   
-'*'-> orthologous to a cell wall hydrolase in Haemophilus haemolyticus, according to the [eggNOG database](http://eggnog5.embl.de/#/app/results#ENOG502AU0F_datamenu).
+'*'-> orthologous to a cell wall hydrolase in _Haemophilus haemolyticus_, according to the [eggNOG database](http://eggnog5.embl.de/#/app/results#ENOG502AU0F_datamenu).
 
 In the original article (see Project Plan wiki), the researchers found widespread expression of nitrite reduction genes, which we also find here when doing our expression analysis.
 
