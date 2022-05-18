@@ -11,11 +11,13 @@ Functional annotation was done using eggNOGmapper v 2.1.5 with prodigal, see scr
 Phylogenetic placement of bins was done with phylophlan v3.0.2, included in the BioBakery 3.0 module. Before a tree was constructed, phylophlan was used to identify bin taxa (phylophlan_metagenomic, see `06D_phylophlan1.job`). This placement was attempted using two databases - SGB.Jul19 and CMG2122 (`06D_phylophlan1_CMG.job`). Although CMG2122 gave more precise and better matching placements, these were not in agreement with the CheckM placements (and the top match was in most cases a 100% match to a Clostridium species). Therefore, the best matching taxon from the SGB.Jul19 databases was used to obtain appropriate references (using the Python script `cart.py` with the input `request.txt`, self-authored but using phylophlan reference lists). In total, 55 reference genomes from 18 taxa were obtained.
 
 
-The reference genomes were used to construct a phylogenetic tree using phylophlan, see script `09D_phylophlan_tree_comb.job`. Prior to this, bin extensions were changed from .fa to .fna using the script `fa_to_fna.sh` to make phylophlan recognize them. Additionally, `sed "s/-//g"` was run on all to remove "--", present in the file from an unknown source (script `remove_--.sh`).
+The reference genomes were used to construct a phylogenetic tree using phylophlan, see script `09D_phylophlan_tree_comb.job`. Prior to this, bin extensions were changed from .fa to .fna using the script `fa_to_fna.sh` to make phylophlan recognize them. Additionally, `sed "s/-//g"` was run on all to remove "--", present in the file from an unknown source (script `remove_--.sh`).  
+
+Unfortunately, PhyloPhlAn3 did not work despite repeated attempts, quoting an error in the Python code of the program when trying to map the (translated) input genomes via Diamond (Error - `KeyError: 'map_aa'`), after having spent ca 18 CPU hours translating and cleaning the input genomes.
 
 ### ezTree
 
-Annotation was attempted using the ezTree pipeline (script `10D_ezTree.job`) with the software:  
+Phylogenetic placement was instead attempted using the ezTree pipeline (script `10D_ezTree.job`) using the same downloaded genomes and with the software:  
  > Prodigal v2.6.3: determine protein-coding regions in the genomes  >  
  > HMMER v3.2.1: find genes in contigs through a Pfam HMM  >  
  > muscle v5.1: do multiple sequence alignment  >  
@@ -24,10 +26,12 @@ Annotation was attempted using the ezTree pipeline (script `10D_ezTree.job`) wit
 
 This required a manual download of both the ezTree script ([ezTree git](https://github.com/yuwwu/ezTree)) and [Gblocks](http://molevol.cmima.csic.es/castresana/Gblocks.html).  
 
-According to ezTree output, there was not a single common Pfam family present in all of the genomes/bins supplied. The ezTree pipeline was re-ran (script `10DS_ezTree.job`), excluding bins that were less than 80% complete according to CheckM.
+According to ezTree output, there was not a single common Pfam family present in all of the genomes/bins supplied. The ezTree pipeline was re-ran (script `10DS_ezTree.job`), excluding bins that were less than 80% complete according to CheckM (placed in a separate folder). This time, the pipeline successfully found one gene that is shared across all the supplied genomes - Ribosomal protein L5 (PFAM accession number: PF00673). However, ezTree returned an empty tree file, and thus a tree could not be recovered despite the pipeline reporting completion.
 
 ### PhyloPhlAn v0.99
-As neither PhyloPhlAn v3.x nor ezTree were delivering results (and the deadlines are approaching!), PhyloPhlAn v0.99 was also used to generate a tree using the script `13D_phylophlan99.job`. The bins were integrated into the PhyloPhlAn tree, containing over 3000 bacterial and archaeal organisms. Snapshots of where some of the most highly confident placements are shown below.
+As neither PhyloPhlAn v3.x nor ezTree were delivering results (and the deadlines are approaching!), PhyloPhlAn v0.99 was also used to generate a tree using the script `13D_phylophlan99.job`. The bins were integrated into the PhyloPhlAn tree, containing over 3000 bacterial and archaeal organisms. Snapshots of where some of the most highly confident placements are shown below, as well as a 'full size' tree. Bin labels were added manually to the annotation file afterwards.  
+
+PhyloPhlAn v0.99 was also used to make a tree with proteomes downloaded using the same `request.txt` file for `cart.py` with the `--aminoacid` option, similar to what has previously been attempted with PhyloPhlAn3 and ezTree. Unfortunately, it seems that the organisms we found are too distantly related for a phylogenetic tree to be constructed using only ~50 genomes. The tree below was annotated using the summary file created by `cart.py`, see script `tree_annot.sh` for creating an annotation file for FigTree (bins added manually to the annotation file afterwards). Archaea are blatantly placed among bacteria, meaning that little phylogenetic information can be retrieved from the tree.
 
 ## MetaPhlAn
 To determine the abundance of different organisms in the samples, MetaPhlAn 3.0.8 was used (script `11D_metaphlan.job`). The most abundant domains were:  
