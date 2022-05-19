@@ -70,3 +70,33 @@ MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script `12D_e
 ![graphlan_comb](https://user-images.githubusercontent.com/98015009/168288448-58d96335-fe2a-469b-83da-7a9bd24eead7.png)
 From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detected viral taxa were some kind of phage. Interestingly, archaea are more abundant in the anoxic environment, perhaps to their generally better adaptations to inhospitable conditions.
 
+## Student manual questions
+ - What percentage of your reads map back to your contigs? Why do you think that is?  
+|Sample_Bin     | Paired end mapped| Single end mapped |
+|---|---|---|
+|SR129_bin2|  0.21% | 0.28% |
+|SR129_bin3 | 2.01% | 2.22% |
+|SR129_bin8 | 0.71% | 0.68% |
+|SR129_bin10| 0.17% | 0.24%|
+|SR129_bin11| 0.15% | 0.30%|
+|SR129_bin12| 0.17% | 0.20%|
+|SR133_bin4| 1.01% | 1.09%|
+|SR133_bin5| 0.35% | 0.38%|
+|SR133_bin6| 1.13% | 0.95%|
+|SR133_bin7| 0.49% | 0.52%|
+|SR133_bin9| 0.43%| 0.61%|
+|SR133_bin10| 0.13% | 0.16%|
+|SR133_bin13| 0.16%| 0.19%|
+|SR133_bin17|0.12%| 0.13%|
+|SR133_bin19|0.33%| 0.38%|
+|SR133_bin22|0.63%|0.60%|
+|SR133_bin29|0.43%| 0.74%|
+|SR133_bin30|0.23%|0.26%|
+  
+- What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
+- What percentage of reads map to genes?  
+These numbers are sample totals, and the same reads have been mapped once for each bin. The numbers per se are therefore incorrect as they are a sum of all mappings for a sample, but the proportion should still be correct.
+- How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
+- What do you interpret from your read coverage differences across the genome?
+- Do you see big differences between replicates?
+
