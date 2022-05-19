@@ -103,9 +103,10 @@ Another issue in already trimmed data is read length. Some of the trimmed reads 
   It is hard to expect a number of contigs if you do not know how many species you have in your sample, nor the coverage (which, additionally, varies per species). Data on the obtained contigs is shown in table 3.  
 
 - What is the difference between a ‘contig’ and a ‘unitig’?  
-  
+Unitigs are contigs that have a high level of confidence, i.e. they are very consistent with the rest of the data, such as mate pairs, overlaps, etc., that make you very certain that this is indeed what the DNA originally looked like, before it was sheared.
   
 - What is the difference between a ‘contig’ and a ‘scaffold’?  
+A contig is a continuous piece of assembled DNA. A scaffold is a collection of contigs that you sort of know the order of, but do not know what bases are in between contigs and how many of these bases there are.  
 - What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?  
   
 K-mers are pieces of sequence with length k. A small k-mer will allow you to find many sequences that belong together since a small k-mer will allow you to find more 'overlaps'. The de Bruijn graph you have to solve becomes, however, more complex. Choosing a big k-mer will result in an simpler graph, but you might miss reads that belong together, even though the ones that you do assemble are more likely to be assembled correctly. Which one you should use depends mostly on the error rate - small k-mers are better fit for high error rate since a 100% k-mer match is required for assembly and a high error rate will make it harder to find 100% matches using a longer k-mer, even though the sequences might indeed belong together.  
