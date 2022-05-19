@@ -91,3 +91,15 @@ Theoretical answer as we have not worked with vcf and bcf files. The vcf file co
   
 The rest of the question for this topic are not relevant for us.
 
+### eggNOGmapper
+- What types of features are detected by the software? Which ones are more reliable a priori?  
+Protein-coding genes. It searches for CDS's using prodigal
+- How many features of each kind are detected in your contigs? Do you detect the
+same number of features as the authors? How do they differ?
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+- How can you evaluate the quality of the obtained functional annotation?
+- How comparable are the results obtained from two different structural annotation
+softwares?
+
