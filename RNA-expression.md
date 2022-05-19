@@ -67,8 +67,16 @@ In the original article (see Project Plan wiki), the researchers found widesprea
 ### Note on count pipeline
 Sometimes, there is an additional number (0-9) added to the end of the gene ID, used to group and identify expressed genes. I do not know where that number comes from, but if one can't find the gene by its gene ID, removing the last number is sometimes helpful. In the gff files, all gene IDs are written correctly, meaning that the extra number is added somewhere along the pipeline, presumably by the script `gff_ids_fix.sh`. I am afraid I do not have time to investigate this issue further before the deadline. This could have impacted the analysis by not aggregating the gene counts correctly, but in the few cases I have manually inspected, the numbers in 'sister' genes (containing a different number in the end of the ID) are too small to impact the overall picture.
 
-## Student manual questions (relevant ones)
+## Student manual questions
 ### RNA expression
+
+ - If your expression results differ from those in the published article, why could it be?  
+We cannot really compare our results to the article since we did not do a proper gene expression analysis. Additionally, our most expressed genes were often poorly characterized and the names we got are eggNOG-style (for which I do not know of any tools to do 'massively parallel' determination of metabolic pathway), so I only looked at a few select genes manually. However, we do find some proteins whose function is similar to what has been discussed in the published article, e.g. nitrite reductases. Given more time (and knowledge), we could have probably compared the activities in metabolic pathways between the oxic and anoxic samples.  
+- How do the different samples and replicates cluster together?  
+No replicates.   
+- What effect and implications has the p-value selection in the expression results?  
+The higher the p-value, the more risk of a false positive. Too low of a p-value will make it hard to draw conclusions about your results. Additionally, because many, many genes are compared, the p-value must be adjusted for the number of genes (number of tests) performed.   
+
 - What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?  
 Distribution (plot via `distro_plot.R`):  
 ![Rplot02](https://user-images.githubusercontent.com/98015009/169107574-4af871c4-d551-4d53-ac2a-b1b30b33408f.png)  
@@ -110,7 +118,7 @@ Only a very small percentage of RNA reads map back to the contigs. There are fou
 - What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?  
 Assuming good accuracy in sequencing (we trimmed away the parts with low quality), the main problem for eukaryotes is that mRNAs are often transcribed from several exons that can be 'miles' apart, meaning that if an RNA read covers the splice site, parts of it will map to distant areas of the genome and the software might not consider it as mapped at all. As prokaryotes to not have exons, this is not a problem for us. However, we have a different problem, which that our bins are made from numerous contigs and we do not have a scaffold for placing them. This means that if a read maps across two contigs, perhaps with some bases missing in between, it will not be seen as mapped either. With the settings we used for htseq, even partial mapping will be regarded as a 'count', but it may not be mapped at all under default bwa settings.  
 - What percentage of reads map to genes?  
-These numbers are sample totals, and the same reads have been mapped once for each bin. The numbers per se are therefore incorrect as they are a sum of all mappings for a sample, but the proportion should still be correct.  
+These numbers are sample totals, and the same reads have been mapped once for each bin. The numbers per se are therefore incorrect as they are a sum of all mappings for a sample (so the same reads are counted several times - we don't have as many reads as the table says), but the percentage should still be correct.  
   
 |Stat | SRR4342129| SRR4342133|
 |---|---|---|
