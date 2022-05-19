@@ -131,6 +131,11 @@ These numbers are sample totals, and the same reads have been mapped once for ea
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?  
 For sample SRR4342129, 21,406 reads (0.19%) mapped to something which was not a feature. The same number for sample SRR4342133 was 49,568 reads (0.26%). This means that even though eggNOGmapper didn't find any gene in that region, the read is still mapped. Considering the generally poor characterization of marine bacteria and archaea, it is possible that there is indeed a gene present there that does not have a known, high identity homolog in another species. It could also be genes from poorly characterized marine bacterial and archaeal viruses inserted into the genomes of our OTUs, or simply (incorrectly) binned into our OTUs. It could also be caused by a poor assembly with chimeric contigs, producing regions that have low identity to known genes, something we may have encountered previously (see RNA expression in wiki).  
 - What do you interpret from your read coverage differences across the genome?  
-
+Based on the different counts, I postulate that some regions are much more expressed than others. Additionally, looking at % mapped reads bin by bin, it seems that bins do not contribute equally to the expression analysis, e.g. bin3 in sample SRR4342129 contributes to the greater part of all mapped reads. However, I have not managed to investigate the read coverage across the contigs of the bins.
+(I almost managed to plot the read coverage across the bins, see scripts 07R_coverage.job and coverage_view.R, but have trouble interpreting the results. The .bed file used for approximating coverage counts mapped reads as features, so the graphs below likely show how much overlap there is when reads are mapped, and where the overlap is along the alignment (e.g. most often toward the end of the read). Interestingly, these graphs show that some bins have vastly more coverage than others, at least in areas where there are mapped reads.)  
+![all129](https://user-images.githubusercontent.com/98015009/169377743-646df8c3-d022-44c0-91f5-b0068b59c79c.png)  
+Sample SRR4342129^^  
+![all133](https://user-images.githubusercontent.com/98015009/169377917-d06a4284-e4e0-4adf-a5f7-2cec240158a6.png)  
+Sample SRR4342133^^.  
 - Do you see big differences between replicates?  
 We do not have any replicates since we only have one sample per oxygen zone.
