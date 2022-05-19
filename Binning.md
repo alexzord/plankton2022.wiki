@@ -17,11 +17,15 @@ As the bins in .fasta format would be often required in later steps, the bins we
 ## Questions from manual
 ### metabat
 
-Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?  
+ - Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?   
 Contig coverage is an estimate of how much of a given organism you had in your metagenomic data. Assuming that DNA-seq data is represented equally across the genome (as opposed to RNA-seq that has inherently uneven coverage), you would expect to see a similar representation of all parts of an organism's genome in your metagenomic data. This means that contigs coming from the same organism will have similar coverages, which helps grouping contigs.  
 Tetranucleotide frequency is a characteristic that can help distinguish the genomes of different organisms. Three nucleotides would simply tell one of the codon frequency (which could also be used to distinguish species, to some extent). Five nucleotides should technically work as well, but imply a wider space of possible sequences, which would require more data and more calculations.  
-Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.  
+ - Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.  
 Do the numbers add up? Is this expected? What does it mean?  
+Contigs in bins: `tot=0; for bin in bin*; do list=($(wc -l $bin)); more=${list[0]}; tot=$(( tot + more )); echo $tot; done`  
+(Because my metabat output printed only the contig name in the 'bin' file, i.e. no sequence, no headers, only the contigs that belong in that bin).  
+3364 binned contigs total in SRR4342129, 6043 binned in SRR4342133. Contigs total: 161,952 in SRR4342129, 166,148 in SRR4342133. There are by far more contigs that what have been binned. This is expected, since we have a lot of viruses (mainly phages) in our reads and their short and variable genomes are not easy to bin (but neither are we interested in them in this project).  
+This means that most of the reads we have, we can either not place them in a bin, or they belong to an OTU that we have so little reads from, that it cannot form its own bin. This will bias us towards analysing only the most abundant organisms with the largest genomes.
 
 
 
