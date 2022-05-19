@@ -74,6 +74,14 @@ From these trees, one can see that the diversity of viruses is greater in the ox
 
 ## Student manual questions
 
+### Phylophlan
+- How precise are the taxonomic ID’s you got?  
+Fairly unprecise. The bins could be pinpointed to a family at best, but we generally do not know where they belong.  
+- How could you improve them?  
+For the bins where we know something (as opposed to some where phylophlan was even doubtful about the kingdom), we could re-draw a tree with more members from that specific taxon, much like I did for my simpler tree but with more a narrower selection of species. That way, we could infer a more precise phylogenetic placement.  
+- What are the implications of erroneous IDs to the analyses?  
+Further downstream analyses may suffer when we try to do community profiling and metabolic pathway analysis to gauge the importance of the different taxa for the ecosystem as well as their abundance. We may also erroneously attribute gene acquisition to extensive horizontal gene transfer when we have simply misclassified the species.  
+
 ### SAM and BAM files
 
 - What is the structure of a SAM file, and how does it relate to a BAM file?  
