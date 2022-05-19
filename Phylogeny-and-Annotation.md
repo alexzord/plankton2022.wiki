@@ -70,7 +70,7 @@ Table 1. Most abuntant taxa in the oxic (SRR4342129) and the anoxic (SRR4342133)
 
 MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script `12D_exporttographlan.job`) to create the phylogenetic trees below. Running the script requires a manual download of export2graphlan.py ([GitHub](https://github.com/SegataLab/export2graphlan))
 ![graphlan_comb](https://user-images.githubusercontent.com/98015009/168288448-58d96335-fe2a-469b-83da-7a9bd24eead7.png)
-From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detected viral taxa were some kind of phage. Interestingly, archaea are more abundant in the anoxic environment, perhaps to their generally better adaptations to inhospitable conditions.
+From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detected viral taxa were some kind of phage. Interestingly, archaea are more abundant in the anoxic environment, perhaps to their generally better adaptations to inhospitable conditions, but they are not more diverse since we find an equal number of archaeal leaves in both trees.
 
 ## Student manual questions
 
