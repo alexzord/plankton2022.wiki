@@ -73,6 +73,16 @@ MetaPhlAn output (.biom format) was later used in GraPhlAn v1.1.3 (script `12D_e
 From these trees, one can see that the diversity of viruses is greater in the oxic sample, perhaps due to the greater diversity of bacteria as most detected viral taxa were some kind of phage. Interestingly, archaea are more abundant in the anoxic environment, perhaps to their generally better adaptations to inhospitable conditions.
 
 ## Student manual questions
+
+### SAM and BAM files
+
+- What is the structure of a SAM file, and how does it relate to a BAM file?  
+The SAM file has an optional header, followed by lines of alignment information (for mapping reads to a reference). Every line has 11 fields, which include (among others and not in order): the name of the read, the name of the reference, a flag (which contains valuable information about the alignment, e.g. first/second read in pair, mapped to forward or reverse strand, etc...), where the read starts to map in the reference, for how long it maps, its sequence, where it's mate maps (for paired-end), and the Phred score. The BAM file contains the same information but is compressed to about 1/4 of the size of the SAM file, which makes it easier to handle.  
+- What is the structure of vcf and bcf files?  
+Theoretical answer as we have not worked with vcf and bcf files. The vcf file contains a header with some metadata, and then lines for each SNP detected in a comparison between a reference and a sample sequence. Each line has 8 fields specifying the SNP: the chromosome, the position, an identifier, the reference base, the alternative (sample) base, the quality of the base in the sample sequence, the filter status (if it passed a set filter), and a long column containing additional info in the format [key]=[value], e.g. the total number of alleles in called genotypes. A BCF, like BAM, contains the same information as a VCF but is compressed (and thus not readable like a text file).  
+  
+The rest of the question for this topic are not relevant for us.
+
  - What percentage of your reads map back to your contigs? Why do you think that is?  
 
 Table 2. RNA read mapping statistics for the two samples (see script `06R_flagstat.job`)
