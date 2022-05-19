@@ -91,15 +91,19 @@ Theoretical answer as we have not worked with vcf and bcf files. The vcf file co
   
 The rest of the question for this topic are not relevant for us.
 
-### eggNOGmapper
-- What types of features are detected by the software? Which ones are more reliable a priori?  
-Protein-coding genes. It searches for CDS's using prodigal
-- How many features of each kind are detected in your contigs? Do you detect the
-same number of features as the authors? How do they differ?
-- Why is it more difficult to do the functional annotation in eukaryotic genomes?
-- How many genes are annotated as ‘hypothetical protein’? Why is that so? How
-would you tackle that problem?
-- How can you evaluate the quality of the obtained functional annotation?
-- How comparable are the results obtained from two different structural annotation
-softwares?
+### eggNOGmapper and prokka
+- What types of features are detected by the software? Which ones are more reliable a priori?    
+Protein-coding genes (+ tRNAS, signal peptides, and transposons for Prokka). Both Prokka and eggNOGmapper use Prodigal to find ORFs and then annotate them. The key difference lies in prokka BLASTing the sequences to find functions in UniProt, as well as some HMM libraries, while eggNOGmapper uses orthology searches. The latter is claimed to be more accurate and avoids incorrectly annotating related but functionally divergent genes. tRNAs are probably the most reliable features to annotate, which is something that only Prokka does out of these two tools.  
+
+- How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+I have answered this question previously at the very top. The number of genes I detected with eggNOGmapper are within the same range as the numbers reported by the authors. Neither us nor the authors have concerned ourselves with anything other than protein-coding genes. The number of genes annotated by Prokka can be found using the script `count_prokka.sh`. Prokka found 1058 - 1618 genes in bins from sample SRR4342129, and 609 - 2847 genes in bins from sample SRR4342133, which is generally less than what eggNOGmapper found.  
+- Why is it more difficult to do the functional annotation in eukaryotic genomes?  
+Because there is not one ORF that will turn into one protein. Instead, you have to find an unknown number of exons spread over an unknown length of sequence.  
+
+- How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?  
+Ca half of all genes are 'hypothetical proteins', i.e. something that looks like a protein but does not have anything similar to it in any database, at least in Prokka annotation (can be found out via script `count_prokka.sh`). This is because we are finding a lot more ORFs than there are proteins characterized, especially in microorganisms that are of little medical, research, or agricultural importance. If I were really interested in some hypothetical protein, I would search for its sequence and parts of its sequence to maybe find a relative or a functional domain. I could potentially use a more specialised database than UniProt for Prokka to BLAST against, if it exists.  
+- How can you evaluate the quality of the obtained functional annotation?  
+By looking at what has been annotated in a single contig. I.e. we had a case (see RNA expression) where one contig had a mix of everything, from all sorts of organisms. There, I would doubt the annotation. You could also cross-check the extracted protein sequences with BLAST against NCBI to see if a different method of annotating (as opposed to HMMs) and a different database produces comparable results.  
+- How comparable are the results obtained from two different structural annotation softwares?  
+Just by eyeballing, they are different - also because they employ different annotation techniques and different databases. Prokka seems to find more functionality than eggNOGmapper, although this is likely linked to the cutoff values for which eggNOG or Prokka are certain in their predictions. eggNOG did find more genes in general, but more often than not, its database isn't very helpful in terms of function, especially for archaeal proteins. It would be really fun to make htseq work with prokka gffs to compare the two softwares better, but I do not have the time (and htseq, for some reason, didn't like prokka gffs, complaining about lines that look perfectly fine).
 
