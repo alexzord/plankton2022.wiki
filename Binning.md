@@ -34,6 +34,6 @@ Contamination is the presence of excess marker genes, not expected in a pure sam
 **How precise are the taxonomic ID’s you initially got?**  
 They provide a rough estimate, but CheckM mostly shows higher order taxa, e.g. domain or phylum, which is far from identifying the organism.  
 **Is it useful to have a rough ID of your assembled genome? Why?**  
-Yes, the approximate ID has helped me twice. First, it helped improve structural gene annotation by letting me specify which phylum the organism comes from when running prokka. Second, it helped me discard the placements of my bins done by phylophlan when using the CMG2122 database, as these were very much not in agreement with CheckM IDs. Instead, I chose the database that produced more coherent results, albeit with lower **XXXXXX** scores.  
+Yes, the approximate ID has helped me twice. First, it helped improve structural gene annotation by letting me specify which phylum the organism comes from when running prokka. Second, it helped me discard the placements of my bins done by phylophlan when using the CMG2122 database, as these were very much not in agreement with CheckM IDs. Instead, I chose the database that produced more coherent results, albeit with lower MASH distances.  
 
 
